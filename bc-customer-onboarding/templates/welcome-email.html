@@ -1,0 +1,91 @@
+<!--
+  Business Central Customer Onboarding - Welcome / Confirmation Email
+  Corporate colors: Orange #F26B21 (accent light #F9A66C) | Grey #4D4D4D (light #F2F2F2)
+
+  Placeholders:
+    {{COMPANY_NAME}}        Customer name                      e.g. Northwind Outfitters
+    {{CUSTOMER_NO}}         BC customer number                 e.g. C00720
+    {{CONTACT_FIRST_NAME}}  Contact first name (greeting)      e.g. Emily
+    {{CONTACT_NAME}}        Contact full name                  e.g. Emily Carter
+    {{CONTACT_EMAIL}}       Contact email                      e.g. emily.carter@northwindoutfitters.com
+    {{ADDRESS_LINE_1}}      Address 1[, Address 2]             e.g. 1200 Market Street, Suite 400
+    {{ADDRESS_LINE_2}}      City, State ZIP                    e.g. Philadelphia, PA 19107
+    {{COUNTRY_LINE}}        Country name (ISO code)            e.g. United States (US)
+    {{CREDIT_LIMIT}}        Formatted credit limit             e.g. $50,000.00 / $100,000.00
+    {{SALESPERSON_NAME}}    Salesperson name                   Jim Olive
+    {{SALESPERSON_EMAIL}}   Salesperson email                  JO@contoso.com
+
+  Send to: {{CONTACT_EMAIL}};aj@onlycopilotfans.com
+  Subject: Welcome Aboard! Your Customer Account {{CUSTOMER_NO}} Is Ready – {{COMPANY_NAME}}
+-->
+<div style="background-color:#F2F2F2;padding:24px 0;font-family:Segoe UI,Arial,sans-serif;">
+  <table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border-collapse:collapse;border:1px solid #D9D9D9;">
+    <tr>
+      <td style="background-color:#F26B21;padding:28px 32px;">
+        <p style="margin:0;color:#FFFFFF;font-size:13px;letter-spacing:2px;text-transform:uppercase;">Customer Onboarding</p>
+        <h1 style="margin:6px 0 0 0;color:#FFFFFF;font-size:26px;font-weight:600;">Welcome Aboard, {{COMPANY_NAME}}!</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="background-color:#4D4D4D;padding:10px 32px;color:#FFFFFF;font-size:13px;">
+        Account Number: <b style="color:#F9A66C;">{{CUSTOMER_NO}}</b> &nbsp;|&nbsp; Status: <b style="color:#F9A66C;">Active</b>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:28px 32px 8px 32px;color:#333333;font-size:15px;line-height:1.6;">
+        <p style="margin:0 0 14px 0;">Hi {{CONTACT_FIRST_NAME}},</p>
+        <p style="margin:0 0 14px 0;">Great news! Your customer account has been successfully set up in our system. Below is a summary of the details we have on file. Please review them and let us know if anything needs to be updated.</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 32px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+          <tr><td colspan="2" style="background-color:#F26B21;color:#FFFFFF;padding:10px 14px;font-weight:600;font-size:15px;">Account Details</td></tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;width:38%;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Customer No.</td>
+            <td style="padding:10px 14px;color:#333333;border-bottom:1px solid #E0E0E0;">{{CUSTOMER_NO}}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Company Name</td>
+            <td style="padding:10px 14px;color:#333333;border-bottom:1px solid #E0E0E0;">{{COMPANY_NAME}}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Address</td>
+            <td style="padding:10px 14px;color:#333333;border-bottom:1px solid #E0E0E0;">{{ADDRESS_LINE_1}}<br/>{{ADDRESS_LINE_2}}<br/>{{COUNTRY_LINE}}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Credit Limit</td>
+            <td style="padding:10px 14px;color:#F26B21;font-weight:700;border-bottom:1px solid #E0E0E0;">{{CREDIT_LIMIT}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:16px 32px 8px 32px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+          <tr><td colspan="2" style="background-color:#4D4D4D;color:#FFFFFF;padding:10px 14px;font-weight:600;font-size:15px;">Your Contacts</td></tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;width:38%;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Primary Contact</td>
+            <td style="padding:10px 14px;color:#333333;border-bottom:1px solid #E0E0E0;">{{CONTACT_NAME}}<br/><a href="mailto:{{CONTACT_EMAIL}}" style="color:#F26B21;text-decoration:none;">{{CONTACT_EMAIL}}</a></td>
+          </tr>
+          <tr>
+            <td style="background-color:#F2F2F2;padding:10px 14px;color:#4D4D4D;font-weight:600;border-bottom:1px solid #E0E0E0;">Your Account Manager</td>
+            <td style="padding:10px 14px;color:#333333;border-bottom:1px solid #E0E0E0;">{{SALESPERSON_NAME}}<br/><a href="mailto:{{SALESPERSON_EMAIL}}" style="color:#F26B21;text-decoration:none;">{{SALESPERSON_EMAIL}}</a></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:20px 32px 28px 32px;color:#333333;font-size:15px;line-height:1.6;">
+        <p style="margin:0 0 14px 0;">You're all set to start placing orders. If you have any questions, your account manager is happy to help.</p>
+        <p style="margin:0;">Welcome to the family!<br/><b style="color:#F26B21;">The Customer Onboarding Team</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background-color:#4D4D4D;padding:16px 32px;color:#BFBFBF;font-size:11px;text-align:center;">
+        This is an automated confirmation of your new customer account. Please do not share your account details with unauthorized parties.
+      </td>
+    </tr>
+    <tr><td style="background-color:#F26B21;height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+  </table>
+</div>

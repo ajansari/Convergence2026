@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skills on one line</title>
+<meta name="claude:search" content="A single horizontal timeline from ChatGPT's launch in November 2022 to late 2026, showing when Copilot Studio, Agent Skills, OpenClaw and Claude Cowork arrived and when skills reached each product. Twenty product-icon markers sit on one line in date order, with cards alternating above and below and skills moments highlighted in amber. Also called an AI agent skills history or product launch timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one horizontal line, twenty icon nodes in date order, cards alternating above and below; amber marks skills */
+  --bg:#f3f4f6; --surface:#ffffff; --ink:#161a22; --muted:#5c6472; --line:#d9dde4;
+  --skills:#c98a0c; --skills-deep:#96640a; --on-skills:#fffaf0; --skills-tint:#fdf3da; --skills-ink:#7a5206;
+  --openai:#161a22; --cs:#0b8f8a; --claw:#d8432f; --cowork:#c8643f;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --shadow:0 1px 2px rgba(22,26,34,.06),0 4px 14px rgba(22,26,34,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111418; --surface:#1b1f26; --ink:#eef0f4; --muted:#9aa3b2; --line:#2c323c;
+    --skills:#f0b23c; --skills-deep:#b9821c; --on-skills:#2a1c02; --skills-tint:#2e2610; --skills-ink:#f6cf7c;
+    --openai:#eef0f4; --cs:#3cc9c2; --claw:#ff6b57; --cowork:#e58a66;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111418; --surface:#1b1f26; --ink:#eef0f4; --muted:#9aa3b2; --line:#2c323c;
+  --skills:#f0b23c; --skills-deep:#b9821c; --on-skills:#2a1c02; --skills-tint:#2e2610; --skills-ink:#f6cf7c;
+  --openai:#eef0f4; --cs:#3cc9c2; --claw:#ff6b57; --cowork:#e58a66;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:12px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.page{padding:24px 24px 18px;max-width:1800px;margin:0 auto}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--skills-ink)}
+.lede{margin:6px 0 0;color:var(--muted);font-size:13.5px;max-width:70ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:7px}
+.lg b{display:block;font-family:var(--display);font-size:12.5px;line-height:1.1}
+.lg small{color:var(--muted);font-size:10px}
+.ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface);border:2px solid var(--c,var(--line));display:grid;place-items:center;color:var(--ink)}
+.ico svg{width:19px;height:19px}
+.openai{--c:var(--openai)} .cs{--c:var(--cs)} .skills{--c:var(--skills)} .claw{--c:var(--claw)} .cowork{--c:var(--cowork)}
+
+.scroll{overflow-x:auto;padding:4px 0 6px}
+.tl{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));grid-template-rows:auto 92px auto;min-width:1500px;position:relative}
+.line{grid-row:2;align-self:center;height:3px;background:var(--ink);border-radius:2px;position:relative;margin-right:8px}
+.line::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);border-left:11px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.node{grid-row:2;position:relative;display:grid;place-items:center;z-index:2}
+.node::before{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--c);height:29px}
+.node.up::before{top:0} .node.down::before{bottom:0}
+.node .ico{position:relative;box-shadow:var(--shadow)}
+.node.is-skills .ico{box-shadow:0 0 0 4px var(--skills)}
+.node .yr{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:var(--bg);padding:0 4px;line-height:1}
+.node.up .yr{bottom:4px} .node.down .yr{top:4px}
+.brk{grid-row:2;align-self:center;justify-self:center;position:relative;z-index:1;display:grid;justify-items:center}
+.brk i{display:block;width:16px;height:15px;background:var(--bg);border-left:2px solid var(--ink);border-right:2px solid var(--ink);transform:skewX(-20deg)}
+.brk span{position:absolute;top:19px;white-space:nowrap;font-size:9.5px;color:var(--muted)}
+
+.card{margin:0 4px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 8px 8px;position:relative;box-shadow:var(--shadow)}
+.card.up{align-self:end;border-bottom:3px solid var(--c)}
+.card.down{align-self:start;border-top:3px solid var(--c)}
+.card time{display:block;font-size:10px;font-weight:600;color:var(--c);font-variant-numeric:tabular-nums}
+.card.openai time{color:var(--muted)} .card.skills time{color:var(--skills-ink)}
+.card h3{font-family:var(--display);font-size:12.5px;line-height:1.18;font-weight:700;margin:1px 0 3px;text-wrap:balance}
+.card p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.36}
+.card.is-launch{border-color:var(--c)}
+.card.is-launch h3{font-size:13.5px}
+.card.is-star{background:var(--skills-tint);border-color:var(--skills)}
+.card.is-skills{border-color:var(--skills);box-shadow:0 0 0 2px color-mix(in srgb,var(--skills) 30%,transparent)}
+.card.is-skills.up{border-bottom-color:var(--c)} .card.is-skills.down{border-top-color:var(--c)}
+.flag{display:inline-flex;align-items:center;gap:4px;max-width:100%;background:var(--skills);color:var(--on-skills);font-size:9px;font-weight:700;text-transform:uppercase;border-radius:20px;padding:1px 7px 1px 4px;margin-bottom:4px;white-space:nowrap}
+.flag svg{width:12px;height:12px;flex:none;--skills:var(--on-skills);--skills-deep:var(--skills-tint);--on-skills:var(--skills-deep)}
+
+.keys{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:12px;align-items:center}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.k1{width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 3px var(--skills)}
+.k2{width:14px;height:14px;border-radius:4px;background:var(--skills-tint);border:1px solid var(--skills)}
+.k3{width:16px;height:12px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);transform:skewX(-20deg)}
+footer{margin-top:10px;color:var(--muted);font-size:10.8px;line-height:1.45;display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap}
+footer p{margin:0;max-width:92ch}
+@page{size:A3 landscape;margin:8mm}
+@media print{body{background:#fff}.scroll{overflow:visible}.page{padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-openai" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></symbol>
+<symbol id="i-claude" viewBox="0 0 24 24" fill="none"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></symbol>
+<symbol id="i-cs" viewBox="0 0 96 96" fill="none">
+<path d="M64.3242 4.77449C52.3121 0.77044 46.3052 -1.23042 42.1523 1.76277C38.0001 4.75619 38 11.0874 38 23.7491V33.9991L28.3242 30.7745C16.3121 26.7705 10.3052 24.7696 6.15234 27.7628C1.99998 30.7562 2 37.0874 2 49.7491V67.585C2 74.5417 1.9996 78.0209 3.88672 80.6397C5.7743 83.2586 9.07559 84.3596 15.6758 86.5596L20.002 87.9991L20 88.0011L33.8906 92.63C41.0527 95.0173 44.634 96.2117 48.2168 95.6612C51.7998 95.1105 54.8577 92.8959 60.9727 88.4678L79.5957 74.9835C84.6242 71.3421 87.5709 69.2032 89.3691 66.7569C89.551 66.5194 89.7213 66.2697 89.8789 66.005C90.0501 65.7303 90.212 65.4518 90.3594 65.1632C91.9996 61.9502 92 58.1948 92 50.6846V28.4151C92 21.4583 92.0007 17.9792 90.1133 15.3604C88.2257 12.7416 84.9244 11.6425 78.3242 9.44246L64.3242 4.77449Z" fill="url(#paint0_linear_4303_1230)"/>
+<path d="M64.3242 4.77449C52.3121 0.77044 46.3052 -1.23042 42.1523 1.76277C38.0001 4.75619 38 11.0874 38 23.7491V33.9991L28.3242 30.7745C16.3121 26.7705 10.3052 24.7696 6.15234 27.7628C1.99998 30.7562 2 37.0874 2 49.7491V67.585C2 74.5417 1.9996 78.0209 3.88672 80.6397C5.7743 83.2586 9.07559 84.3596 15.6758 86.5596L20.002 87.9991L20 88.0011L33.8906 92.63C41.0527 95.0173 44.634 96.2117 48.2168 95.6612C51.7998 95.1105 54.8577 92.8959 60.9727 88.4678L79.5957 74.9835C84.6242 71.3421 87.5709 69.2032 89.3691 66.7569C89.551 66.5194 89.7213 66.2697 89.8789 66.005C90.0501 65.7303 90.212 65.4518 90.3594 65.1632C91.9996 61.9502 92 58.1948 92 50.6846V28.4151C92 21.4583 92.0007 17.9792 90.1133 15.3604C88.2257 12.7416 84.9244 11.6425 78.3242 9.44246L64.3242 4.77449Z" fill="url(#paint1_radial_4303_1230)"/>
+<path d="M64.3242 4.77449C52.3121 0.77044 46.3052 -1.23042 42.1523 1.76277C38.0001 4.75619 38 11.0874 38 23.7491V33.9991L28.3242 30.7745C16.3121 26.7705 10.3052 24.7696 6.15234 27.7628C1.99998 30.7562 2 37.0874 2 49.7491V67.585C2 74.5417 1.9996 78.0209 3.88672 80.6397C5.7743 83.2586 9.07559 84.3596 15.6758 86.5596L20.002 87.9991L20 88.0011L33.8906 92.63C41.0527 95.0173 44.634 96.2117 48.2168 95.6612C51.7998 95.1105 54.8577 92.8959 60.9727 88.4678L79.5957 74.9835C84.6242 71.3421 87.5709 69.2032 89.3691 66.7569C89.551 66.5194 89.7213 66.2697 89.8789 66.005C90.0501 65.7303 90.212 65.4518 90.3594 65.1632C91.9996 61.9502 92 58.1948 92 50.6846V28.4151C92 21.4583 92.0007 17.9792 90.1133 15.3604C88.2257 12.7416 84.9244 11.6425 78.3242 9.44246L64.3242 4.77449Z" fill="url(#paint2_radial_4303_1230)"/>
+<path d="M56 54.4151C56 47.4579 56 43.9793 54.1124 41.3604C52.2248 38.7415 48.9247 37.6415 42.3246 35.4414L28.3246 30.7748C16.312 26.7706 10.3058 24.7685 6.1529 27.7617C2 30.755 2 37.0861 2 49.7484V67.5847C2 74.5419 2 78.0206 3.88758 80.6394C5.77516 83.2583 9.07525 84.3583 15.6754 86.5584L29.6754 91.2251C41.688 95.2292 47.6942 97.2313 51.8471 94.2381C56 91.2448 56 84.9137 56 72.2514V54.4151Z" fill="url(#paint3_radial_4303_1230)"/>
+<path d="M56 54.4151C56 47.4579 56 43.9793 54.1124 41.3604C52.2248 38.7415 48.9247 37.6415 42.3246 35.4414L28.3246 30.7748C16.312 26.7706 10.3058 24.7685 6.1529 27.7617C2 30.755 2 37.0861 2 49.7484V67.5847C2 74.5419 2 78.0206 3.88758 80.6394C5.77516 83.2583 9.07525 84.3583 15.6754 86.5584L29.6754 91.2251C41.688 95.2292 47.6942 97.2313 51.8471 94.2381C56 91.2448 56 84.9137 56 72.2514V54.4151Z" fill="url(#paint4_linear_4303_1230)"/>
+<path d="M92 50.6846C92 58.1947 91.9996 61.9501 90.3594 65.1631C90.212 65.4517 90.0501 65.7302 89.8789 66.0049C89.7213 66.2696 89.551 66.5193 89.3691 66.7568C87.5709 69.2031 84.6242 71.3421 79.5957 74.9834L60.9727 88.4678C54.8577 92.8959 51.7998 95.1105 48.2168 95.6611C44.634 96.2116 41.0527 95.0172 33.8906 92.6299L25.2158 89.7393L20 88L20.002 87.999L16.7822 86.9277L15.2217 86.4072C8.92337 84.3067 5.73047 83.1977 3.88672 80.6396C1.99964 78.0208 2 74.5416 2 67.585V49.749C2 48.4323 2.00119 47.1841 2.00586 46.001L56 61.501L92 35.001V50.6846Z" fill="url(#paint5_radial_4303_1230)"/>
+<path d="M38.0742 15.1036C31.3033 13.0668 27.2217 12.5497 24.1523 14.7618C21.0793 16.9767 20.281 21.0195 20.0732 28.1026C22.4635 28.8216 25.1889 29.7306 28.3232 30.7754L37.999 34V23.7491C37.999 20.4569 38.0012 17.5925 38.0742 15.1036Z" fill="url(#paint6_linear_4303_1230)"/>
+<path d="M38.0742 15.1036C31.3033 13.0668 27.2217 12.5497 24.1523 14.7618C21.0793 16.9767 20.281 21.0195 20.0732 28.1026C22.4635 28.8216 25.1889 29.7306 28.3232 30.7754L37.999 34V23.7491C37.999 20.4569 38.0012 17.5925 38.0742 15.1036Z" fill="url(#paint7_linear_4303_1230)" fill-opacity="0.7"/>
+<path d="M38.0742 15.1035C38.0012 17.5922 38 20.4561 38 23.748V41.585C38 48.5419 38.0002 52.0208 39.8877 54.6396C41.7753 57.2583 45.0758 58.3586 51.6758 60.5586L56 62C64.0027 64.6676 68.0041 66.0014 70.84 64.1408C71.0112 64.0284 71.1774 63.9086 71.3381 63.7817C74 61.6798 74 57.462 74 49.0263V41.415C74 34.4579 73.9999 30.9792 72.1123 28.3604C70.2247 25.7416 66.9243 24.6414 60.3242 22.4414L46.3242 17.7744C43.1901 16.7297 40.4644 15.8225 38.0742 15.1035Z" fill="url(#paint8_linear_4303_1230)"/>
+<path d="M38.0742 15.1035C38.0012 17.5922 38 20.4561 38 23.748V41.585C38 48.5419 38.0002 52.0208 39.8877 54.6396C41.7753 57.2583 45.0758 58.3586 51.6758 60.5586L56 62C64.0027 64.6676 68.0041 66.0014 70.84 64.1408C71.0112 64.0284 71.1774 63.9086 71.3381 63.7817C74 61.6798 74 57.462 74 49.0263V41.415C74 34.4579 73.9999 30.9792 72.1123 28.3604C70.2247 25.7416 66.9243 24.6414 60.3242 22.4414L46.3242 17.7744C43.1901 16.7297 40.4644 15.8225 38.0742 15.1035Z" fill="url(#paint9_radial_4303_1230)"/>
+<path d="M20.0742 28.1035C20.0012 30.5922 20 33.4561 20 36.748V54.585C20 61.5421 20.0001 65.0208 21.8877 67.6396C23.7753 70.2584 27.0757 71.3586 33.6758 73.5586L37.975 74.9917C46.0014 77.6671 50.0146 79.0049 52.855 77.1309C53.0159 77.0247 53.1724 76.9119 53.324 76.7928C56 74.6909 56 70.4606 56 62V54.415C56 47.4579 55.9999 43.9792 54.1123 41.3604C52.2247 38.7416 48.9243 37.6414 42.3242 35.4414L28.3242 30.7744C25.1901 29.7297 22.4644 28.8225 20.0742 28.1035Z" fill="url(#paint10_linear_4303_1230)"/>
+<path d="M38 41.585C38 48.5422 38.0001 52.0208 39.8877 54.6397C41.7753 57.2585 45.0756 58.3585 51.6758 60.5586L56 62V54.415C56 47.4581 55.9998 43.9792 54.1123 41.3604C52.2247 38.7417 48.9242 37.6414 42.3242 35.4414L38 34V41.585Z" fill="url(#paint11_linear_4303_1230)"/>
+<defs>
+<linearGradient id="paint0_linear_4303_1230" x1="53.5" y1="77" x2="80.9999" y2="9.99998" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2764E7"/>
+<stop offset="0.307475" stop-color="#8B52F4"/>
+<stop offset="0.544627" stop-color="#BB45EA"/>
+<stop offset="0.803866" stop-color="#DB56C6"/>
+<stop offset="1" stop-color="#F462AB"/>
+</linearGradient>
+<radialGradient id="paint1_radial_4303_1230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(52.5 45) rotate(43.8065) scale(33.9485 21.4653)">
+<stop offset="0.549399" stop-color="#5B2AB5"/>
+<stop offset="1" stop-color="#A931D8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_4303_1230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(44 34) rotate(17.7004) scale(49.3356 24.5964)">
+<stop offset="0.527929" stop-color="#9529C2"/>
+<stop offset="1" stop-color="#DD3CE2" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_4303_1230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(61.3922 89.3373) rotate(-124.89) scale(82.0935 82.0935)">
+<stop stop-color="#2764E7"/>
+<stop offset="0.225228" stop-color="#0094F0"/>
+<stop offset="0.443437" stop-color="#19B2CE"/>
+<stop offset="0.6999" stop-color="#52D17C"/>
+<stop offset="1" stop-color="#FFD638"/>
+</radialGradient>
+<linearGradient id="paint4_linear_4303_1230" x1="19.5444" y1="82.7096" x2="53.8452" y2="82.7096" gradientUnits="userSpaceOnUse">
+<stop stop-color="#16BBDA" stop-opacity="0"/>
+<stop offset="0.535279" stop-color="#0094F0"/>
+<stop offset="1" stop-color="#2764E7"/>
+</linearGradient>
+<radialGradient id="paint5_radial_4303_1230" cx="0" cy="0" r="1" gradientTransform="matrix(23 12.9998 8.90874 -13.0499 43 67.9995)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1B44B1"/>
+<stop offset="1" stop-color="#367AF2" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint6_linear_4303_1230" x1="33.5" y1="32.5" x2="34" y2="13" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF9C70"/>
+<stop offset="1" stop-color="#FFD394"/>
+</linearGradient>
+<linearGradient id="paint7_linear_4303_1230" x1="28.5" y1="24.5" x2="26.5" y2="33" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFB357" stop-opacity="0"/>
+<stop offset="1" stop-color="#F24A9D"/>
+</linearGradient>
+<linearGradient id="paint8_linear_4303_1230" x1="58" y1="20" x2="58.5" y2="64.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFB357"/>
+<stop offset="0.380259" stop-color="#FB6F7B"/>
+<stop offset="0.659779" stop-color="#F24A9D"/>
+<stop offset="1" stop-color="#DD3CE2"/>
+</linearGradient>
+<radialGradient id="paint9_radial_4303_1230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 54) rotate(12.702) scale(24.0895 24.0895)">
+<stop offset="0.567938" stop-color="#D7257D"/>
+<stop offset="1" stop-color="#F462AB" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint10_linear_4303_1230" x1="50.03" y1="77.3707" x2="20" y2="25.6869" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0FAFFF"/>
+<stop offset="0.54828" stop-color="#2BDABE"/>
+<stop offset="0.765945" stop-color="#88E06C"/>
+<stop offset="1" stop-color="#FFD638"/>
+</linearGradient>
+<linearGradient id="paint11_linear_4303_1230" x1="36" y1="44.5" x2="53" y2="50.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#76EB95"/>
+<stop offset="1" stop-color="#3BD5FF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</symbol>
+<symbol id="i-claw" viewBox="0 0 24 24" fill="none"><path d="M12 2.568c-6.33 0-9.495 5.275-9.495 9.495 0 4.22 3.165 8.44 6.33 9.494v2.11h2.11v-2.11s1.055.422 2.11 0v2.11h2.11v-2.11c3.165-1.055 6.33-5.274 6.33-9.494S18.33 2.568 12 2.568z" fill="url(#lobe-icons-open-claw-0-_R_0_)"></path><path d="M3.56 9.953C.396 8.898-.66 11.008.396 13.118c1.055 2.11 3.164 1.055 4.22-1.055.632-1.477 0-2.11-1.056-2.11z" fill="url(#lobe-icons-open-claw-1-_R_0_)"></path><path d="M20.44 9.953c3.164-1.055 4.22 1.055 3.164 3.165-1.055 2.11-3.164 1.055-4.22-1.055-.632-1.477 0-2.11 1.056-2.11z" fill="url(#lobe-icons-open-claw-2-_R_0_)"></path><path d="M5.507 1.875c.476-.285 1.036-.233 1.615.037.577.27 1.223.774 1.937 1.488a.316.316 0 01-.447.447c-.693-.693-1.279-1.138-1.757-1.361-.475-.222-.795-.205-1.022-.069a.317.317 0 01-.326-.542zM16.877 1.913c.58-.27 1.14-.323 1.616-.038a.317.317 0 01-.326.542c-.227-.136-.547-.153-1.022.069-.478.223-1.064.668-1.756 1.361a.316.316 0 11-.448-.447c.714-.714 1.36-1.218 1.936-1.487z" fill="#FF4D4D"></path><path d="M8.835 9.109a1.266 1.266 0 100-2.532 1.266 1.266 0 000 2.532zM15.165 9.109a1.266 1.266 0 100-2.532 1.266 1.266 0 000 2.532z" fill="#050810"></path><path d="M9.046 8.16a.527.527 0 100-1.056.527.527 0 000 1.055zM15.376 8.16a.527.527 0 100-1.055.527.527 0 000 1.054z" fill="#00E5CC"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-0-_R_0_" x1="-.659" x2="27.023" y1=".458" y2="22.855"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-1-_R_0_" x1="0" x2="4.311" y1="9.672" y2="14.949"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-2-_R_0_" x1="19.385" x2="24.399" y1="9.953" y2="14.462"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient></defs></symbol>
+<symbol id="i-skills" viewBox="0 0 24 24" fill="none"><path d="M6 2.5h8.2L19.5 7.8V19a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 19V5A2.5 2.5 0 0 1 6 2.5z" fill="var(--skills)"/><path d="M14.2 2.5v3.3a2 2 0 0 0 2 2h3.3z" fill="var(--skills-deep)"/><path d="M11 9.2c.35 2.6 1.25 3.5 3.8 3.8-2.55.3-3.45 1.2-3.8 3.8-.35-2.6-1.25-3.5-3.8-3.8 2.55-.3 3.45-1.2 3.8-3.8z" fill="var(--on-skills)"/><circle cx="15.6" cy="17.2" r="1" fill="var(--on-skills)"/></symbol></svg>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>From ChatGPT to <em>Agent Skills</em></h1>
+      <p class="lede">Four years on one line, oldest on the left. Each marker carries the icon of the product it belongs to. Amber marks skills.</p>
+    </div>
+    <div class="legend" aria-label="Products"><span class="lg openai"><span class="ico"><svg aria-hidden="true"><use href="#i-openai"/></svg></span><span><b>ChatGPT</b><small>OpenAI</small></span></span><span class="lg cs"><span class="ico"><svg aria-hidden="true"><use href="#i-cs"/></svg></span><span><b>Copilot Studio</b><small>Microsoft</small></span></span><span class="lg skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span><span><b>Agent Skills</b><small>Open standard</small></span></span><span class="lg claw"><span class="ico"><svg aria-hidden="true"><use href="#i-claw"/></svg></span><span><b>OpenClaw</b><small>Open source</small></span></span><span class="lg cowork"><span class="ico"><svg aria-hidden="true"><use href="#i-claude"/></svg></span><span><b>Claude Cowork</b><small>Anthropic</small></span></span></div>
+  </header>
+  <div class="scroll" role="region" aria-label="Timeline" tabindex="0">
+    <div class="tl">
+<div class="line" style="grid-column:1/-1"></div>
+<article class="card openai up is-launch" style="grid-column:1/span 4;grid-row:1"><time>Nov 30, 2022</time><h3>ChatGPT launches</h3><p>A free research preview brings chat assistants to the public.</p></article>
+<div class="node openai up is-launch" style="grid-column:2/span 2" title="ChatGPT"><span class="ico"><svg aria-hidden="true"><use href="#i-openai"/></svg></span><span class="yr">2022</span></div>
+<article class="card cs down is-launch" style="grid-column:3/span 4;grid-row:3"><time>Nov 15, 2023</time><h3>Copilot Studio introduced</h3><p>Announced at Ignite as the low-code agent builder, succeeding Power Virtual Agents.</p></article>
+<div class="node cs down is-launch" style="grid-column:4/span 2" title="Copilot Studio"><span class="ico"><svg aria-hidden="true"><use href="#i-cs"/></svg></span><span class="yr">2023</span></div>
+<div class="brk" style="grid-column:3/span 2"><i></i><span>12 months</span></div>
+<article class="card skills up is-launch" style="grid-column:5/span 4;grid-row:1"><time>Oct 16, 2025</time><h3>Anthropic introduces Agent Skills</h3><p>Folders of instructions and scripts that Claude loads only when a task needs them.</p></article>
+<div class="node skills up is-launch" style="grid-column:6/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span><span class="yr">2025</span></div>
+<div class="brk" style="grid-column:5/span 2"><i></i><span>23 months</span></div>
+<article class="card claw down is-launch" style="grid-column:7/span 4;grid-row:3"><time>Nov 24, 2025</time><h3>OpenClaw first published</h3><p>Released as Warelay. Later Clawdis, then Clawdbot.</p></article>
+<div class="node claw down is-launch" style="grid-column:8/span 2" title="OpenClaw"><span class="ico"><svg aria-hidden="true"><use href="#i-claw"/></svg></span></div>
+<article class="card skills up is-star" style="grid-column:9/span 4;grid-row:1"><time>Dec 18, 2025</time><h3>Skills become an open standard</h3><p>Spec published at agentskills.io. VS Code and GitHub Copilot adopt it at once.</p></article>
+<div class="node skills up" style="grid-column:10/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span></div>
+<article class="card openai down is-skills" style="grid-column:11/span 4;grid-row:3"><span class="flag"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills arrive</span><time>Dec 2025</time><h3>Codex and ChatGPT adopt skills</h3><p>OpenAI ships the same SKILL.md design within days.</p></article>
+<div class="node openai down is-skills" style="grid-column:12/span 2" title="ChatGPT"><span class="ico"><svg aria-hidden="true"><use href="#i-openai"/></svg></span></div>
+<article class="card cowork up is-launch is-skills" style="grid-column:13/span 4;grid-row:1"><span class="flag"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills day one</span><time>Jan 12, 2026</time><h3>Claude Cowork research preview</h3><p>Agentic desk work on macOS for Max plans, with skills built in.</p></article>
+<div class="node cowork up is-skills is-launch" style="grid-column:14/span 2" title="Claude Cowork"><span class="ico"><svg aria-hidden="true"><use href="#i-claude"/></svg></span><span class="yr">2026</span></div>
+<article class="card claw down is-skills" style="grid-column:15/span 4;grid-row:3"><span class="flag"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills arrive</span><time>Jan 27 – 30, 2026</time><h3>Renamed OpenClaw, built on skills</h3><p>Briefly Moltbot. Goes viral running SKILL.md folders from ClawHub.</p></article>
+<div class="node claw down is-skills" style="grid-column:16/span 2" title="OpenClaw"><span class="ico"><svg aria-hidden="true"><use href="#i-claw"/></svg></span></div>
+<article class="card cowork up" style="grid-column:17/span 4;grid-row:1"><time>Jan 30, 2026</time><h3>Cowork plugins bundle skills</h3><p>Eleven open-source plugins by job role. A marketplace follows Feb 24.</p></article>
+<div class="node cowork up" style="grid-column:18/span 2" title="Claude Cowork"><span class="ico"><svg aria-hidden="true"><use href="#i-claude"/></svg></span></div>
+<article class="card openai down" style="grid-column:19/span 4;grid-row:3"><time>Feb 2, 2026</time><h3>Codex app adds skills</h3><p>Launches with skills and automations built in.</p></article>
+<div class="node openai down" style="grid-column:20/span 2" title="ChatGPT"><span class="ico"><svg aria-hidden="true"><use href="#i-openai"/></svg></span></div>
+<article class="card skills up is-star" style="grid-column:21/span 4;grid-row:1"><time>Feb 5, 2026</time><h3>VS Code GA, security wake-up</h3><p>VS Code 1.109 ships skills. Snyk’s ToxicSkills study finds malicious skills in registries.</p></article>
+<div class="node skills up" style="grid-column:22/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span></div>
+<article class="card claw down" style="grid-column:23/span 4;grid-row:3"><time>Feb 14, 2026</time><h3>OpenClaw creator joins OpenAI</h3><p>The project moves to a non-profit foundation.</p></article>
+<div class="node claw down" style="grid-column:24/span 2" title="OpenClaw"><span class="ico"><svg aria-hidden="true"><use href="#i-claw"/></svg></span></div>
+<article class="card skills up is-star" style="grid-column:25/span 4;grid-row:1"><time>Mar 2026 ≈</time><h3>30+ tools read SKILL.md</h3><p>Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot share one format.</p></article>
+<div class="node skills up" style="grid-column:26/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span></div>
+<article class="card cowork down" style="grid-column:27/span 4;grid-row:3"><time>Apr 9, 2026</time><h3>Cowork generally available</h3><p>On macOS and Windows, with enterprise controls.</p></article>
+<div class="node cowork down" style="grid-column:28/span 2" title="Claude Cowork"><span class="ico"><svg aria-hidden="true"><use href="#i-claude"/></svg></span></div>
+<article class="card skills up is-star" style="grid-column:29/span 4;grid-row:1"><time>Jun 2026 ≈</time><h3>About 40 compatible products</h3><p>Write a skill once, run it nearly everywhere.</p></article>
+<div class="node skills up" style="grid-column:30/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span></div>
+<article class="card openai down is-skills" style="grid-column:31/span 4;grid-row:3"><span class="flag"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills arrive</span><time>Jul 9, 2026 ≈</time><h3>Skills in ChatGPT</h3><p>Generally available on workplace plans.</p></article>
+<div class="node openai down is-skills" style="grid-column:32/span 2" title="ChatGPT"><span class="ico"><svg aria-hidden="true"><use href="#i-openai"/></svg></span></div>
+<article class="card cs up is-skills" style="grid-column:33/span 4;grid-row:1"><span class="flag"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills arrive</span><time>Aug – Sep 2026 ≈</time><h3>Skills come to Copilot Studio</h3><p>Agents on the GitHub Copilot harness can load a SKILL.md or zip.</p></article>
+<div class="node cs up is-skills" style="grid-column:34/span 2" title="Copilot Studio"><span class="ico"><svg aria-hidden="true"><use href="#i-cs"/></svg></span></div>
+<article class="card claw down" style="grid-column:35/span 4;grid-row:3"><time>Aug 30, 2026</time><h3>OpenClaw 2.0</h3><p>First major version since the rename.</p></article>
+<div class="node claw down" style="grid-column:36/span 2" title="OpenClaw"><span class="ico"><svg aria-hidden="true"><use href="#i-claw"/></svg></span></div>
+<article class="card cowork up" style="grid-column:37/span 4;grid-row:1"><time>Sep 16, 2026 ≈</time><h3>Cowork is now just Claude</h3><p>Merged into the main Claude app.</p></article>
+<div class="node cowork up" style="grid-column:38/span 2" title="Claude Cowork"><span class="ico"><svg aria-hidden="true"><use href="#i-claude"/></svg></span></div>
+<article class="card skills down is-star" style="grid-column:39/span 4;grid-row:3"><time>Oct – Nov 2026 ≈</time><h3>Skills reach Microsoft 365 Copilot</h3><p>Custom skills roll out to Copilot Chat, after PowerPoint and Excel.</p></article>
+<div class="node skills down" style="grid-column:40/span 2" title="Agent Skills"><span class="ico"><svg aria-hidden="true"><use href="#i-skills"/></svg></span></div>
+    </div>
+  </div>
+  <div class="keys" aria-label="Legend">
+    <span><i class="k1"></i>Skills arrive in a product</span>
+    <span><i class="k2"></i>Notable advance in skills</span>
+    <span><i class="k3"></i>Long gap skipped</span>
+    <span>≈ date from secondary reporting</span>
+  </div>
+  <footer>
+    <p>Markers are in date order and evenly spaced, not to scale. OpenClaw’s public record does not date its first skill; the SKILL.md system and ClawHub were in place by the January 2026 rebrand. Copilot Studio skills need the GitHub Copilot harness, and reports of availability range from August to September 2026.</p>
+    <p>Sources: Anthropic, Claude Cowork product page, Wikipedia, Microsoft Ignite 2023, VentureBeat, aictrl.dev, wrvishnu.com, aiagentslibrary.com. Logos belong to their owners. Compiled Dec 10, 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
