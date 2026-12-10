@@ -18,7 +18,8 @@ The slide deck is here as a PDF: [AJ Ansari - Copilot Studio Skills - CONV26.pdf
 | [Contoso Customer Onboarding Guide - SOP.md](Contoso%20Customer%20Onboarding%20Guide%20-%20SOP.md) | The plain-Markdown standard operating procedure for onboarding a new Contoso USA customer: salesperson assignment, credit limits, payment terms, posting groups, and the notification email with its Adaptive Card. |
 | [bc-customer-onboarding.zip](bc-customer-onboarding.zip) | The skill we created in the session, as a ready-to-upload ZIP file. It onboards customers into Business Central from an email or a chat prompt. |
 | [bc-customer-onboarding/](bc-customer-onboarding/) | The same skill, unzipped, so you can review each item from the ZIP file easily. |
-| [skills-timeline.html](skills-timeline.html) | A one-page timeline of Agent Skills. Open it in a browser. |
+| [skills-timeline.html](skills-timeline.html) | A one-page timeline of Agent Skills. It is best viewed by downloading the file and opening it in a browser. |
+| [skills-timeline.pdf](skills-timeline.pdf) | The same timeline as a PDF: one landscape page, with the timeline in two rows. |
 
 ## The skill
 
